@@ -51,6 +51,8 @@ coverage.xml
 .hypothesis/
 .pytest_cache/
 cover/
+.venv/
+.DS_Store
 
 # Translations
 *.mo
