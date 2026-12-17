@@ -43,6 +43,13 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
+      
+      - name: Initialise database
+        run: |
+          PGPASSWORD=test_password psql -h localhost -U people_admin -d people_analytics -f database/init/01_create_schemas.sql
+          PGPASSWORD=test_password psql -h localhost -U people_admin -d people_analytics -f database/init/02_create_raw_onboarding_events.sql
+
+
       - name: Run tests
         run: |
           python -m pytest -v
